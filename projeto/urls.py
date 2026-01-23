@@ -1,5 +1,5 @@
 """
-URL configuration for crud_estoque project.
+URL configuration for projeto project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.0/topics/http/urls/
@@ -15,9 +15,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
 
+from django.urls import include, path 
+
+#include serve para incluir outras urls
+#exemplo uma url dentro de outra url
+# padrao seja path ai coloca include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path ('tarefas/', include('tarefas.urls')),
+
+    #AGORA DEVO IR A TAREFAS/URLS.PY PARA CONFIGURAR AS URLS DE TAREFAS
 ]
